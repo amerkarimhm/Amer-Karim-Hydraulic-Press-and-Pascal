@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-hydraulic-press-and-pascal",
+  "version": "1.0.0",
+  "description": "Pascal's principle and the hydraulic press in Arabic: force multiplication, the distance it costs, work in and out, efficiency, and the strokes needed to lift a load",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "hydraulics", "pascal", "pressure", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
