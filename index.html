@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · المكبس الهيدروليكي وقاعدة باسكال</title>
+<meta name="description" content="قاعدة باسكال والمكبس الهيدروليكي: مضاعفة القوة، والمسافة اللي بتدفعها، والشغل الداخل والخارج، والكفاءة، وعدد الضغطات.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card, .pick {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .pick { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:6px; }
+  .pick strong { font-weight:600; font-size:15px; }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:104px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:660px) { .out.two { grid-template-columns:1fr 1fr; } .out.three { grid-template-columns:1fr 1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card, .pick { padding:16px; border-radius:18px; } input[type=number] { width:88px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· المكبس الهيدروليكي وقاعدة باسكال</span></h1>
+  <p class="sub">نفس الضغط في كل نقطة في السائل: القوة بتكبر بنسبة المساحتين، والمسافة بتتصغر بنفس النسبة، والشغل بيفضل زي ما هو.</p>
+</header>
+
+<main>
+  <section class="pick">
+    <strong>المكبس</strong>
+    <span class="field"><label for="f1">القوة على الصغير (N)</label><input type="number" id="f1" value="100" step="10"></span>
+    <span class="field"><label for="a1">مساحة الصغير (cm²)</label><input type="number" id="a1" value="5" step="1"></span>
+    <span class="field"><label for="a2">مساحة الكبير (cm²)</label><input type="number" id="a2" value="500" step="10"></span>
+    <span class="field"><label for="d1">مسافة الصغير (cm)</label><input type="number" id="d1" value="20" step="1"></span>
+  </section>
+
+  <section class="card">
+    <h2>١. الضغط والقوة</h2>
+    <p class="hint"><span class="ltr">p = F₁/A₁</span>، و <span class="ltr">F₂ = p·A₂</span>، ومكسب القوة هو نسبة المساحتين.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">الضغط (kPa)</div><div class="v" id="pOut">-</div></div>
+      <div class="cell"><div class="k">القوة على الكبير (N)</div><div class="v" id="f2Out">-</div></div>
+      <div class="cell"><div class="k">مكسب القوة</div><div class="v" id="advOut">-</div></div>
+    </div>
+    <div class="msg" id="note1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. المسافة والشغل</h2>
+    <p class="hint">اللي بتكسبه في القوة بتدفعه في المسافة: <span class="ltr">d₂ = d₁·A₁/A₂</span>، والشغل قبل وبعد لازم يتساوى.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">مسافة الكبير (cm)</div><div class="v" id="d2Out">-</div></div>
+      <div class="cell"><div class="k">الشغل الداخل (J)</div><div class="v" id="winOut">-</div></div>
+      <div class="cell"><div class="k">الشغل الخارج (J)</div><div class="v" id="woutOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الكفاءة</h2>
+    <p class="hint">في الحقيقة فيه احتكاك، فالقوة الخارجية بتقل، والشغل الناقص بيتحول حرارة.</p>
+    <div class="row">
+      <span class="field"><label for="eff">الكفاءة (%)</label><input type="number" id="eff" value="80" step="5"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">القوة الخارجية الحقيقية (N)</div><div class="v" id="realOut">-</div></div>
+      <div class="cell"><div class="k">الشغل الخارج (J)</div><div class="v" id="realWOut">-</div></div>
+      <div class="cell"><div class="k">الشغل المفقود (J)</div><div class="v" id="lostOut">-</div></div>
+    </div>
+    <div class="msg" id="note3"></div>
+  </section>
+
+  <section class="card">
+    <h2>٤. رفع حمل</h2>
+    <p class="hint">الحمل المطلوب رفعه، والارتفاع، وعدد الضغطات اللي المكبس الصغير محتاجها.</p>
+    <div class="row">
+      <span class="field"><label for="load">الحمل (N)</label><input type="number" id="load" value="9000" step="500"></span>
+      <span class="field"><label for="lift">الارتفاع (cm)</label><input type="number" id="lift" value="10" step="1"></span>
+    </div>
+    <div class="out three">
+      <div class="cell"><div class="k">القوة المطلوبة على الصغير (N)</div><div class="v" id="needOut">-</div></div>
+      <div class="cell"><div class="k">ارتفاع كل ضغطة (cm)</div><div class="v" id="riseOut">-</div></div>
+      <div class="cell"><div class="k">عدد الضغطات</div><div class="v" id="strokesOut">-</div></div>
+    </div>
+    <div class="msg" id="note4"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (v !== 0 && (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3)) return v.toExponential(3);
+    return String(Number(v.toPrecision(5)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function runPress() {
+    try {
+      var r = Hydraulic.press(Number($('f1').value), Number($('a1').value), Number($('a2').value));
+      $('pOut').innerHTML = '<b>' + fmt(r.pressureKpa) + '</b>';
+      $('f2Out').textContent = fmt(r.forceOut);
+      $('advOut').textContent = fmt(r.advantage);
+      good('note1', 'ضغط ' + iso(fmt(r.pressureKpa) + ' kPa') + ' على مساحة ' + iso(fmt(Number($('a2').value)) + ' cm²') + ' يطلع قوة ' + iso(fmt(r.forceOut) + ' N') + '، أي مكسب ' + iso(fmt(r.advantage)) + ' مرة.');
+    } catch (e) { bad(['pOut', 'f2Out', 'advOut'], 'note1', e); }
+  }
+
+  function runTravel() {
+    try {
+      var p = Hydraulic.press(Number($('f1').value), Number($('a1').value), Number($('a2').value));
+      var t = Hydraulic.travel(Number($('d1').value), Number($('a1').value), Number($('a2').value), Number($('f1').value), p.forceOut);
+      $('d2Out').innerHTML = '<b>' + fmt(t.distanceOutCm) + '</b>';
+      $('winOut').textContent = fmt(t.workInJ);
+      $('woutOut').textContent = fmt(t.workOutJ);
+      good('note2', 'المكبس الصغير بيتحرك ' + iso(fmt(Number($('d1').value)) + ' cm') + ' والكبير ' + iso(fmt(t.distanceOutCm) + ' cm') + '، والشغل ' + iso(fmt(t.workInJ) + ' J') + ' في الحالتين.');
+    } catch (e) { bad(['d2Out', 'winOut', 'woutOut'], 'note2', e); }
+  }
+
+  function runEfficiency() {
+    try {
+      var r = Hydraulic.withEfficiency(Number($('f1').value), Number($('a1').value), Number($('a2').value), Number($('d1').value), Number($('eff').value));
+      $('realOut').innerHTML = '<b>' + fmt(r.forceOut) + '</b>';
+      $('realWOut').textContent = fmt(r.workOutJ);
+      $('lostOut').textContent = fmt(r.lostJ);
+      good('note3', 'بكفاءة ' + iso(fmt(Number($('eff').value)) + ' %') + ' القوة بتبقى ' + iso(fmt(r.forceOut) + ' N') + '، واللي بيضيع ' + iso(fmt(r.lostJ) + ' J') + ' حرارة.');
+    } catch (e) { bad(['realOut', 'realWOut', 'lostOut'], 'note3', e); }
+  }
+
+  function runLift() {
+    try {
+      var r = Hydraulic.strokes(Number($('load').value), Number($('lift').value), Number($('d1').value), Number($('a1').value), Number($('a2').value), Number($('eff').value));
+      $('needOut').innerHTML = '<b>' + fmt(r.forceNeededN) + '</b>';
+      $('riseOut').textContent = fmt(r.risePerStrokeCm);
+      $('strokesOut').textContent = fmt(r.strokes);
+      good('note4', 'عشان ترفع ' + iso(fmt(Number($('load').value)) + ' N') + ' مسافة ' + iso(fmt(Number($('lift').value)) + ' cm') + ' محتاج ' + iso(fmt(r.strokes)) + ' ضغطة، وكل ضغطة بترفع ' + iso(fmt(r.risePerStrokeCm) + ' cm') + '.');
+    } catch (e) { bad(['needOut', 'riseOut', 'strokesOut'], 'note4', e); }
+  }
+
+  function all() { runPress(); runTravel(); runEfficiency(); runLift(); }
+  ['f1', 'a1', 'a2', 'd1', 'eff', 'load', 'lift'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
